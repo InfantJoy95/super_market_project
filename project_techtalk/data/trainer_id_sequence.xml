@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="trainer_id_sequence" model="ir.sequence">
+            <field name="name">Trainer ID</field>
+            <field name="code">techtalk.staff</field>
+            <field name="prefix">bstr</field>
+            <field name="number_increment" eval="1"/>
+            <field name="padding">3</field>
+        </record>
+    </data>
+</odoo>

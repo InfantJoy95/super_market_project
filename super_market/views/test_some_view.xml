@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="test_some_form_view" model="ir.ui.view">
+            <field name="name">test.some.form.view</field>
+            <field name="model">test.some</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <button type="object" string="Click Me" name ="clickme"/>
+                            <button type="object" string="Click Me search" name ="fun_search"/>
+                            <field name="name"/>
+                            <field name="job"/>
+                            <field name="bloodgroup_id" widget="many2one_tags"/>
+                            <field name="salary"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="test_some_list_view" model="ir.ui.view">
+            <field name="name">test.some.list.view</field>
+            <field name="model">test.some</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="job"/>
+                    <field name="salary"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_test_some" model="ir.actions.act_window">
+            <field name="name">test</field>
+            <field name="res_model">test.some</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem
+                id="testing_menu"
+                parent="supermarket_main_menu"
+                name="test data"
+                action="action_test_some"
+                sequence="4"/>
+    </data>
+</odoo>

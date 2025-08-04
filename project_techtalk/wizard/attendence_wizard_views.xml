@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="techtalk_attendence_wizard_form_view" model="ir.ui.view">
+            <field name="name">techtalk.attendence.wizard.form.view</field>
+            <field name="model">techtalk.attendence.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <field name="trainer_id"/>
+                        <field name="course_id" domain="[('trainers_ids','in',trainer_id)]"/>
+                        <field name="attendence_date"/>
+                    </group>
+                    <notebook>
+                        <page string="List of trainee">
+                            <field name="trainee_list_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="is_absent_morning"/>
+                                    <field name="is_absent_afternoon"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <footer>
+                        <button string="save" type="object" name="save_attendence"/>
+                        <button string="Cancel" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_wizard_attendence_trainee" model="ir.actions.act_window">
+            <field name="name">Attendence</field>
+            <field name="res_model">techtalk.attendence.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem
+                id="menu_wizard_attendence_trainee_id_v2"
+                name="Attendence"
+                parent="sub_menu_quick_actions"
+                sequence="3"
+                action="action_wizard_attendence_trainee"/>
+    </data>
+</odoo>

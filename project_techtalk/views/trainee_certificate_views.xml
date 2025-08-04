@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="techtalk_certificate_list_view" model="ir.ui.view">
+            <field name="name">techtalk.certificate.list.view</field>
+            <field name="model">techtalk.certificate</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="trainee_id"/>
+                    <field name="course_id"/>
+                    <field name="percentage"/>
+                    <field name="grade"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="techtalk_certificate_form_view" model="ir.ui.view">
+            <field name="name">techtalk.certificate.form.view</field>
+            <field name="model">techtalk.certificate</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="trainee_id"/>
+                                <field name="course_id"/>
+                                <field name="percentage"/>
+                                <field name="grade"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_techtalk_certificate" model="ir.actions.act_window">
+            <field name="name">Certificate</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">techtalk.certificate</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_techtalk_attendence" parent="sub_menu_report" name="Certificate" sequence="2"
+                  action="action_techtalk_certificate"/>
+    </data>
+</odoo>

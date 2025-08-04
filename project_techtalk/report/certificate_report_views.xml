@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="action_create_certificate" model="ir.actions.report">
+            <field name="name">certificate</field>
+            <field name="model">techtalk.certificate</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">project_techtalk.certificate_tempate</field>
+            <field name="report_file">project_techtalk.certificate_tempate</field>
+            <field name="binding_view_types">list</field>
+            <field name="binding_model_id" ref="model_techtalk_certificate"/>
+            <field name="binding_type">report</field>
+        </record>
+        <template id="certificate_tempate">
+            <t t-call="web.basic_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page" style="page-break-after: always">
+                        <div class="row">
+                            <div >
+
+                                <t t-if="o.trainee_id.photo">
+                                    <center>
+                                        <img class="student-img" t-if="o.trainee_id.photo"
+                                             t-att-src="image_data_uri(o.trainee_id.photo)" alt="Avatar"/>
+                                    </center>
+                                </t>
+                                <p>Mr/Ms
+                                    <t t-esc="o.trainee_id.fullName"/>
+                                    is completed three month
+                                    <t t-esc="o.course_id.course_Name"/>
+                                    Course from Bosco Soft Technology.Pvt.Lmt and secured<t t-esc="o.percentage"/>%
+                                    Grade is
+                                    <t t-esc="o.grade"/>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

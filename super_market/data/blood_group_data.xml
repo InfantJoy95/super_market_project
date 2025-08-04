@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="blood01" model="blood.group">
+            <field name="blood_group_name">B +</field>
+        </record>
+
+        <record id="blood02" model="blood.group">
+            <field name="blood_group_name">B -</field>
+        </record>
+
+        <record id="blood03" model="blood.group">
+            <field name="blood_group_name">AB -</field>
+        </record>
+
+        <record id="blood04" model="blood.group">
+            <field name="blood_group_name">O +</field>
+        </record>
+
+        <record id="blood05" model="blood.group">
+            <field name="blood_group_name">O -</field>
+        </record>
+
+        <record id="blood06" model="blood.group">
+            <field name="blood_group_name">AB +</field>
+        </record>
+
+    </data>
+</odoo>

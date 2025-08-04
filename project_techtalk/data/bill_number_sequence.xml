@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="bill_number_sequence" model="ir.sequence">
+            <field name="name">Bill Number</field>
+            <field name="code">payment.wizard</field>
+            <field name="prefix">bstt</field>
+            <field name="number_increment" eval="1"/>
+            <field name="padding">3</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="view_users_form_inherit_trainee_trainer" model="ir.ui.view">
+            <field name="name">res.users.form.inherit.trainee.trainer</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="trainee_id"/>
+                    <field name="trainer_id"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

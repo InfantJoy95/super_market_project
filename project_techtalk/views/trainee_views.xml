@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="techtalk_trainee_list_view" model="ir.ui.view">
+            <field name="name">techtalk.trainee.list</field>
+            <field name="model">techtalk.trainee</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="trainee_id"/>
+                    <field name="fullName"/>
+                    <field name="qualification"/>
+                    <field name="due_amount"/>
+                    <field name="course_id"/>
+                    <field name="contact"/>
+                    <field name="email"/>
+                    <field name="address"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="techtalk_trainee_form_view" model="ir.ui.view">
+            <field name="name">techtalk.registration.form</field>
+            <field name="model">techtalk.trainee</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="trainee_id"/>
+                                <field name="fullName"/>
+                                <field name="dob"/>
+                                <field name="age"/>
+                                <field name="gender"/>
+                                <field name="qualification"/>
+                                <field name="course_id"/>
+                                <field name="course_amount"/>
+                                <field name="paid_amount"/>
+                                <field name="due_amount"/>
+
+                            </group>
+
+                            <group>
+                                <field name="address"/>
+                                <field name="contact"/>
+                                <field name="email"/>
+                                <field name="adhaar_no"/>
+                                <field name="photo" widget="image" class="img-thumbnail"
+                                       options="{'size': [100, 130]}"/>
+
+                            </group>
+                            <notebook>
+                                <page string="Bill Information" readonly="1">
+                                    <field name="transaction_ids">
+                                        <list>
+                                            <field name="bill_Number"/>
+                                            <field name="paying_date"/>
+                                            <field name="payment_type"/>
+                                            <field name="amount"/>
+                                            <field name="balance"/>
+                                        </list>
+                                    </field>
+                                </page>
+                                <page string="Attendence Information" readonly="1">
+                                    <field name="attendence_ids">
+                                        <list>
+                                            <field name="attendence_date"/>
+                                            <field name="is_absent_morning"/>
+                                            <field name="is_absent_afternoon"/>
+                                        </list>
+                                    </field>
+                                </page>
+                                <page string="Mark Details" readonly="1">
+                                    <field name="mark_details_ids">
+                                        <list>
+                                            <field name="trainer_id"/>
+                                            <field name="examDate"/>
+                                            <field name="mark"/>
+                                            <field name="max_mark"/>
+                                            <field name="exam"/>
+                                        </list>
+                                    </field>
+                                </page>
+                            </notebook>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="techtalk_trainee_kanban_view" model="ir.ui.view">
+            <field name="name">techtalk.trainee.kanban.view</field>
+            <field name="model">techtalk.trainee</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <!--                    <templates>-->
+                    <!--                                    <img src="/web/static/img/user_placeholder.png"-->
+                    <!--                                         class="img img-fluid rounded-circle"-->
+                    <!--                                         style="width: 64px; height: 64px;"/>-->
+                    <!--                        <t t-name="card">-->
+                    <!--                            <div>-->
+                    <!--                                <field name="fullName"/>-->
+                    <!--                                <field name="course_id"/>-->
+                    <!--                                <field name="email"/>-->
+                    <!--                                <field name="photo"/>-->
+                    <!--                            </div>-->
+                    <!--                        </t>-->
+                    <!--                    </templates>-->
+
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click o_kanban_card p-2">
+                                <div class="d-flex align-items-center">
+
+                                    <field name="photo" widget="image" class="img-thumbnail"
+                                           options="{'size': [50, 90]}"/>
+                                    <div>
+                                        <strong class="d-block mb-1">
+                                            <field name="fullName"/>
+                                        </strong>
+                                        <span class="text-muted d-block">
+                                            <field name="course_id"/>
+                                        </span>
+                                        <span class="d-block">
+                                            <field name="email"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="techtalk_trainee_search_view" model="ir.ui.view">
+            <field name="name">techtalk.trainee.search.view</field>
+            <field name="model">techtalk.trainee</field>
+            <field name="arch" type="xml">
+                <search>
+                    <filter name="gender" string="Male" domain="[('gender','=','Male')]"/>
+                    <filter name="gender" string="Female" domain="[('gender','=','Female')]"/>
+                    <field name="course_id"/>
+
+                    <group expand="1" string="Group By">
+                        <filter name="group_by_gender" string="Gender" context="{'group_by': 'gender'}"/>
+                        <filter name="group_by_course" string="Course" context="{'group_by': 'course_id'}"/>
+                    </group>
+                </search>
+
+            </field>
+        </record>
+
+        <record id="techtalk_trainee_graph_view" model="ir.ui.view">
+            <field name="name">techtalk.trainee.graph.view</field>
+            <field name="model">techtalk.trainee</field>
+            <field name="arch" type="xml">
+                <graph>
+                    <field name="course_id" type="row"/>
+                    <field name="id" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="action_techtalk_trainee" model="ir.actions.act_window">
+            <field name="name">trainee</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">techtalk.trainee</field>
+            <field name="view_mode">list,form,kanban,search,graph</field>
+        </record>
+
+        <menuitem id="techtalk_trainee" parent="sub_menu_trainee" name="trainee" sequence="2"
+                  action="action_techtalk_trainee"/>
+
+    </data>
+</odoo>

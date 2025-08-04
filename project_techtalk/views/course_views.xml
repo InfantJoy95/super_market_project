@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="techtalk_course_list_view" model="ir.ui.view">
+            <field name="name">techtalk.course.list</field>
+            <field name="model">techtalk.course</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="course_Name"/>
+                    <field name="description"/>
+                    <field name="fee"/>
+                </list>
+            </field>
+        </record>
+
+
+        <record id="techtalk_course_form_view" model="ir.ui.view">
+            <field name="name">techtalk.course.form</field>
+            <field name="model">techtalk.course</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name = "course_id"/>
+                                <field name="course_Name"/>
+                                <field name="description"/>
+                                <field name="fee"/>
+                                <field name="trainers_ids" widget="many2many_checkboxes"/>
+
+                            </group>
+<!--                            <notebook invisible="1">-->
+<!--                                <page string="Trainee Details" readonly="1">-->
+<!--                                    <field name="course_ids" invisible="1">-->
+<!--                                        <list>-->
+<!--                                            <field name="trainee_id"/>-->
+<!--                                            <field name="fullName"/>-->
+<!--                                            <field name="qualification"/>-->
+<!--                                            <field name="email"/>-->
+<!--                                        </list>-->
+<!--                                    </field>-->
+<!--                                </page>-->
+<!--                            </notebook>-->
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="action_techtalk_course" model="ir.actions.act_window">
+            <field name="name">course</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">techtalk.course</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="techtalk_course_id" parent="sub_menu_company" name="course" sequence="3"
+                  action="action_techtalk_course"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="product_details_form_view" model="ir.ui.view">
+            <field name="name">product.details.form.view</field>
+            <field name="model">product.details</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="product_unique_number"/>
+                            <field name="product_name"/>
+                            <field name="price"/>
+                            <field name="quntity"/>
+                            <field name="add_card"/>
+                            <field name="cart_id"/>
+                            <field name="photo" widget="image" options="{'size':[50,50]}"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="product_details_list_view" model="ir.ui.view">
+            <field name="name">product.details.list.view</field>
+            <field name="model">product.details</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="product_name"/>
+                    <field name="price"/>
+                    <field name="quntity"/>
+                    <field name="add_card"/>
+                </list>
+            </field>
+        </record>
+        <record id="action_product" model="ir.actions.act_window">
+            <field name="name">Product</field>
+            <field name="res_model">product.details</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem
+                id="menu_product_view"
+                parent="supermarket_main_menu"
+                name="Product"
+                action="action_product"
+                sequence="5"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,40 @@
+<odoo>
+    <data>
+       <record id="payment_wizard_form_view" model="ir.ui.view">
+           <field name="name">payment.wizard.form.view</field>
+           <field name="model">payment.wizard</field>
+           <field name="arch" type="xml">
+               <form>
+                   <group>
+                      <field name="bill_Number" />
+                      <field name="paying_date" />
+                      <field name="trainee_id" />
+                      <field name="payment_type" />
+                      <field name="amount" />
+                      <field name="course_fee" />
+                      <field name="balance" />
+                   </group>
+                   <footer>
+                        <button string="pay" type="object" name="pay"/>
+                        <button string="Cancel" special="cancel"/>
+                    </footer>
+               </form>
+           </field>
+       </record>
+
+
+       <record id="action_payment_wizard" model="ir.actions.act_window">
+           <field name="name">Payment</field>
+           <field name="res_model">payment.wizard</field>
+           <field name="view_mode">form</field>
+           <field name="target">new</field>
+       </record>
+
+        <menuitem
+                id="menu_payment_wizard_activty"
+                name="Payment"
+                parent="sub_menu_quick_actions"
+                sequence="1"
+                action="action_payment_wizard"/>
+    </data>
+</odoo>

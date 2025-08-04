@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="techtalk_feedback_list_view" model="ir.ui.view">
+            <field name="name">techtalk.feedback.list</field>
+            <field name="model">techtalk.feedback</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="trainee_id"/>
+                    <field name="course"/>
+                    <field name="today_date"/>
+                    <field name="rateing"/>
+                    <field name="comment"/>
+                </list>
+            </field>
+        </record>
+
+
+        <record id="techtalk_feedback_form_view" model="ir.ui.view">
+            <field name="name">techtalk.feedback.form</field>
+            <field name="model">techtalk.feedback</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="trainee_id"/>
+                                <field name="course"/>
+                                <field name="today_date"/>
+<!--                                <field name="rateing"/>-->
+                                <field name="rateing" widget="priority"/>
+                                <field name="comment"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_techtalk_feedback" model="ir.actions.act_window">
+            <field name="name">feedback</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">techtalk.feedback</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="techtalk_feedback_id" parent="sub_menu_trainee" name="feedback" sequence="6"
+                  action="action_techtalk_feedback"/>
+    </data>
+</odoo>

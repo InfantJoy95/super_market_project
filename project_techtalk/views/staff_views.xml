@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="techtalk_staff_list_view" model="ir.ui.view">
+            <field name="name">techtalk.staff.list</field>
+            <field name="model">techtalk.staff</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="trainer_id"/>
+                    <field name="role"/>
+                    <field name="qualification"/>
+                    <field name="address"/>
+                    <field name="contact"/>
+                    <!--                    <field name="course_id"/>-->
+                    <field name="email"/>
+                </list>
+            </field>
+        </record>
+
+
+        <record id="techtalk_staff_form_view" model="ir.ui.view">
+            <field name="name">techtalk.staff.form</field>
+            <field name="model">techtalk.staff</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="dob"/>
+                                <field name="age"/>
+                                <field name="gender"/>
+                                <field name="qualification"/>
+                                <field name="address"/>
+                                <field name="contact"/>
+                                <field name="email"/>
+                                <field name="role"/>
+                                <field name="company_id"/>
+                                <field name="course_ids" widget="many2many_checkboxes"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="techtalk_staff_kanban_view" model="ir.ui.view">
+            <field name="name">techtalk.staff.kanban.view</field>
+            <field name="model">techtalk.staff</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <template>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click o_kanban_card p-2">
+                                <div class="d-flex align-items-center">
+                                    <field name="staff_photo" widget="image" class="img-thumbnail"
+                                           options="{'size': [50, 90]}"/>
+                                </div>
+
+                                <div>
+                                    <strong class="d-block mb-1">
+                                        <field name="name"/>
+                                    </strong>
+                                    <span class="text-muted d-block">
+                                        <field name="trainer_id"/>
+                                    </span>
+                                    <span class="d-block">
+                                        <field name="course_ids" widget="many2many_tags"
+                                        />
+                                    </span>
+                                    <span class="d-block">
+                                        <field name="contact"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </t>
+                    </template>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="action_techtalk_staff" model="ir.actions.act_window">
+            <field name="name">Staff</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">techtalk.staff</field>
+            <field name="view_mode">list,form,kanban</field>
+        </record>
+
+        <menuitem id="techtalk_staff_id" parent="sub_menu_company" name="Staff" sequence="2"
+                  action="action_techtalk_staff"/>
+    </data>
+</odoo>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <data>
+
+        <record id="mark_entry_wizard_form_view" model="ir.ui.view">
+            <field name="name">mark.entry.wizard.form.view</field>
+            <field name="model">mark.entry.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="trainer_id"/>
+                            <field name="course_id" domain="[('trainers_ids', 'in', trainer_id)]"/>
+                            <field name="trainee_id" domain="[('course_id', '=', course_id)]"/>
+                            <field name="examDate"/>
+                            <field name="mark"/>
+                            <field name="max_mark"/>
+                            <field name="exam"/>
+
+                        </group>
+                        <footer>
+                            <button name="save" type="object" string="Save"/>
+                            <button string="Cancel" special="cancel"/>
+                        </footer>
+                    </sheet>
+
+                </form>
+            </field>
+        </record>
+
+
+        <record id="action_mark_entry_wizard" model="ir.actions.act_window">
+            <field name="name">Mark Entry</field>
+            <field name="res_model">mark.entry.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <menuitem
+                id="menu_action_mark_entry_wizard"
+                name="Mark Entry"
+                parent="sub_menu_quick_actions"
+                action="action_mark_entry_wizard"
+                sequence="2"/>
+    </data>
+</odoo>

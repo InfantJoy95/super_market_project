@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_employee,employee,model_employee,,1,1,1,1
+access_super_market,super.market,model_super_market,,1,1,1,1
+access_blood_group,blood.group,model_blood_group,,1,1,1,1
+access_test_some,test.some,model_test_some,,1,1,1,1
+access_product_details,product.details,model_product_details,,1,1,1,1
+access_cart_details,cart.details,model_cart_details,,1,1,1,1
+access_customer.details,customer.details,model_customer_details,,1,1,1,1

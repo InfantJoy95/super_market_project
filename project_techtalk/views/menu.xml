@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="techtalk_system_main_menu" name="Techtalk" sequence="9"/>
+        <menuitem id="sub_menu_company" name="Company" parent="techtalk_system_main_menu" sequence="2"/>
+        <menuitem id="sub_menu_quick_actions" name="Quick Action" parent="techtalk_system_main_menu" sequence="3"/>
+        <menuitem id ="sub_menu_report" name="Report" parent="techtalk_system_main_menu" sequence="4"/>
+    </data>
+</odoo>

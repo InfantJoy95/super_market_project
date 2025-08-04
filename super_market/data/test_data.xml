@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data>
+        <record id="some001" model="test.some">
+            <field name="name">peter parker</field>
+            <field name="job">photo grapher</field>
+        </record>
+        <record id="some002" model="test.some">
+            <field name="name">suri</field>
+            <field name="job">enginer</field>
+        </record>
+        <record id="some003" model="test.some">
+            <field name="name">John Wick</field>
+            <field name="job">Hunter</field>
+        </record>
+        <record id="some004" model="test.some">
+            <field name="name">yuji fushigoro</field>
+            <field name="job">Exorsist</field>
+        </record>
+        <record id="some005" model="test.some">
+            <field name="name">kenta</field>
+            <field name="job">bladesmith</field>
+            <field name="bloodgroup_id" ref="super_market.blood06"/>
+        </record>
+    </data>
+</odoo>

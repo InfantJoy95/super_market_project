@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="action_payment_details_report" model="ir.actions.report">
+            <field name="name">Payment Report</field>
+            <field name="model">tecktalk.payment_details</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">project_techtalk.payment_details_report</field>
+            <field name="report_file">project_techtalk.payment_details_report</field>
+        </record>
+
+        <template id="payment_details_report">
+            <t t-call="web.basic_layout">
+<!--                <style>-->
+<!--                    .custom-report-table {-->
+<!--                    width: 100%;-->
+<!--                    border-collapse: collapse;-->
+<!--                    font-size: 12px;-->
+<!--                    }-->
+
+<!--                    .custom-report-table th,-->
+<!--                    .custom-report-table td {-->
+<!--                    border: 1px solid #000;-->
+<!--                    padding: 4px;-->
+<!--                    text-align: center;-->
+<!--                    }-->
+
+<!--                    .custom-report-table th {-->
+<!--                    background-color: #f2f2f2;-->
+<!--                    font-weight: bold;-->
+<!--                    font-size:15px;-->
+<!--                    }-->
+<!--                </style>-->
+                <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+                  integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+                  crossorigin="anonymous"/>
+
+
+                <t t-foreach="docs" t-as="doc">
+
+                    <div class="page">
+                        <h1 class="text-center">Trainee Payment Report</h1>
+
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">S.No</th>
+                                    <th class="text-center">Trainee No</th>
+                                    <th class="text-center">Name</th>
+                                    <th class="text-center">Course</th>
+                                    <th class="text-center">Fee</th>
+                                    <th class="text-center">Due</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="s_no" t-value="1"/>
+                                <t t-foreach="traine_records" t-as="tr_record">
+                                    <tr>
+                                        <td class="text-center">
+                                            <t t-esc="s_no"/>
+                                        </td>
+                                        <t t-set="s_no" t-value="s_no + 1"/>
+                                        <td class="text-center">
+                                            <t t-esc="tr_record.trainee_id"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="tr_record.fullName"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="tr_record.course_id.course_Name"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="tr_record.course_amount"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-esc="tr_record.due_amount"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+
+            </t>
+
+        </template>
+    </data>
+
+</odoo>

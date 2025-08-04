@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="trainee_attendence_list_view" model="ir.ui.view">
+            <field name="name">trainee.attendence.list</field>
+            <field name="model">trainee.attendence</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="trainee_id"/>
+                    <field name="attendence_date"/>
+                    <field name="is_absent_morning"/>
+                    <field name="is_absent_afternoon"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="trainee_attendence_form_view" model="ir.ui.view">
+            <field name="name">techtalk.company.form</field>
+            <field name="model">trainee.attendence</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="trainee_id"/>
+                                <field name="attendence_date"/>
+                                <field name="is_absent_morning"/>
+                                <field name="is_absent_afternoon"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_trainee_attendence" model="ir.actions.act_window">
+            <field name="name">Attendence</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">trainee.attendence</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="menu_techtalk_attendence" parent="sub_menu_trainee" name="Attendence" sequence="4"
+                  action="action_trainee_attendence"/>
+    </data>
+</odoo>

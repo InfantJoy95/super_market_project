@@ -1,0 +1,108 @@
+<!--<?xml version="1.0" encoding="utf-8" ?>-->
+<!--<odoo>-->
+<!--    <data noupdate="1">-->
+
+
+
+
+<!--        &lt;!&ndash;****************************   Catagory is created   *******************&ndash;&gt;-->
+<!--        <record id="module_category_techtalk_system" model="ir.module.category">-->
+<!--            <field name="name">TechTalk System</field>-->
+<!--            <field name="sequence">1</field>-->
+<!--        </record>-->
+<!--        &lt;!&ndash;        &lt;!&ndash;***********************    Group is creating here     ******************&ndash;&gt;&ndash;&gt;-->
+<!--        <record id="group_trainee" model="res.groups">-->
+<!--            <field name="name">Trainee</field>-->
+<!--            <field name="category_id" ref="project_techtalk.module_category_techtalk_system"/>-->
+<!--            <field name="implied_ids" eval="[(6,0,[ref('base.group_user')])]"/>-->
+<!--        </record>-->
+
+<!--        <record id="group_trainer" model="res.groups">-->
+<!--            <field name="name">Trainer</field>-->
+<!--            <field name="category_id" ref="project_techtalk.module_category_techtalk_system"/>-->
+<!--            <field name="implied_ids" eval="[(6,0,[ref('project_techtalk.group_trainee')])]"/>-->
+<!--        </record>-->
+
+<!--        &lt;!&ndash;  ******************      Giving Access Here **************&ndash;&gt;-->
+
+<!--&lt;!&ndash;        <record id="access_to_trainee_users" model="ir.rule">&ndash;&gt;-->
+<!--&lt;!&ndash;            <field name="name">Access trainee option</field>&ndash;&gt;-->
+<!--&lt;!&ndash;            <field name="model_id" ref="model_techtalk_trainee"/>&ndash;&gt;-->
+<!--&lt;!&ndash;            <field name="domain_force">[('id','=',user.trainee_id.id)]</field>&ndash;&gt;-->
+<!--&lt;!&ndash;            <field name="groups"&ndash;&gt;-->
+<!--&lt;!&ndash;                   eval="[(4, ref('project_techtalk.group_trainee'))]"/>&ndash;&gt;-->
+<!--&lt;!&ndash;        </record>&ndash;&gt;-->
+
+
+<!--&lt;!&ndash;        <record id="access_to_trainee_admin" model="ir.rule">&ndash;&gt;-->
+<!--&lt;!&ndash;            <field name="name">Admin Full Access to Trainees</field>&ndash;&gt;-->
+<!--&lt;!&ndash;            <field name="model_id" ref="model_techtalk_trainee"/>&ndash;&gt;-->
+<!--&lt;!&ndash;            <field name="domain_force">[(1, '=', 1)]</field>&ndash;&gt;-->
+<!--&lt;!&ndash;            <field name="groups" eval="[(4, ref('base.group_system'))]"/>&ndash;&gt;-->
+<!--&lt;!&ndash;        </record>&ndash;&gt;-->
+<!--        &lt;!&ndash;    ************************************   project   code  ************************************************************************    &ndash;&gt;-->
+
+<!--        &lt;!&ndash;            <field name="perm_read" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_write" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_create" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_unlink" eval="1"/>&ndash;&gt;-->
+
+
+<!--        &lt;!&ndash;        <record id="access_to_trainer" model="ir.rule">&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="name">Trainer Full Access to Trainees</field>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="model_id" ref="model_techtalk_trainee"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="domain_force">[(1, '=', 1)]</field>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="groups" eval="[(4, ref('base.group_trainer'))]"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_read" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_write" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_create" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_unlink" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;        </record>&ndash;&gt;-->
+
+<!--        &lt;!&ndash;        <record id="base.group_system" model="res.groups">&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="implied_ids" eval="[(4, ref('project_techtalk.group_trainee'))]"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;        </record>&ndash;&gt;-->
+
+
+<!--        &lt;!&ndash;        <record id = "access_trainee_details_by_trainers" model="ir.rule">&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="name">Trainer accessing trainee</field>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="model_id" ref="model_techtalk_trainee"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="domain_force">[(1,'=',1)]</field>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="groups" eval="[(4,ref('project_techtalk.group_trainer'))]"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_read" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_write" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_create" eval="0"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_unlink" eval="0"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;        </record>&ndash;&gt;-->
+<!--        &lt;!&ndash;        &ndash;&gt;-->
+
+<!--        &lt;!&ndash;        <record id="inherit_system_group_add_trainee" model="res.groups">&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="name">Add Trainee Group to Admin</field>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="implied_ids" eval="[(4, ref('project_techtalk.group_trainee'))]"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="id" ref="base.group_system"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;        </record>&ndash;&gt;-->
+
+
+<!--        &lt;!&ndash;        <record id="access_trainee_admin_techtalk_registration" model="ir.rule">&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="name">Admin Full Access to Trainees</field>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="model_id" ref="model_techtalk_registration"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="domain_force">[(1, '=', 1)]</field> &lt;!&ndash; always true &ndash;&gt;&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="groups" eval="[(4, ref('base.group_system'))]"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_read" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_write" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_create" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_unlink" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;        </record>&ndash;&gt;-->
+
+<!--        &lt;!&ndash;        <record id="access_trainee_admin_techtalk_trainee" model="ir.rule">&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="name">Admin Full Access to Trainees</field>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="model_id" ref="model_techtalk_trainee"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="domain_force">[(1, '=', 1)]</field> &lt;!&ndash; always true &ndash;&gt;&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="groups" eval="[(4, ref('base.group_system'))]"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_read" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_write" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_create" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;            <field name="perm_unlink" eval="1"/>&ndash;&gt;-->
+<!--        &lt;!&ndash;        </record>&ndash;&gt;-->
+<!--    </data>-->
+<!--</odoo>-->

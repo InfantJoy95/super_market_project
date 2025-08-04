@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <data noupdate="0">
+
+        <!--        Category is created here         -->
+        <record id="project_techtalk_system_category" model="ir.module.category">
+            <field name="name">TechTalk Project System</field>
+            <field name="sequence">1</field>
+        </record>
+        <!--        Group is created here             -->
+        <record id="low_level_group_at_techtalk" model="res.groups">
+            <field name="name">Low Level Group in TechTalk</field>
+            <field name="category_id" ref="project_techtalk.project_techtalk_system_category"/>
+            <field name="implied_ids" eval="[(4,ref('base.group_user'))]"/>
+            <field name="comment">This Techtalk group can read</field>
+        </record>
+
+        <record id="mid_level_group_at_techtalk" model="res.groups">
+            <field name="name">Mid Level Group in TechTalk</field>
+            <field name="category_id" ref="project_techtalk.project_techtalk_system_category"/>
+            <field name="implied_ids" eval="[(4,ref('base.group_user'))]"/>
+            <field name="comment">This Techtalk group can read And Write</field>
+        </record>
+
+        <record id="advance_level_group_at_techtalk" model="res.groups">
+            <field name="name">Adavance Level Group in TechTalk</field>
+            <field name="category_id" ref="project_techtalk.project_techtalk_system_category"/>
+            <field name="implied_ids" eval="[(4,ref('base.group_user'))]"/>
+            <field name="comment">This DBC group can read and create and write</field>
+        </record>
+
+        <record id="admin_level_group_at_techtalk" model="res.groups">
+            <field name="name">Admin Level Group in TechTalk</field>
+            <field name="category_id" ref="project_techtalk.project_techtalk_system_category"/>
+            <field name="implied_ids" eval="[(4,ref('base.group_user'))]"/>
+            <field name="comment">This DBC group can Do Every read and create and write and unlink operations</field>
+        </record>
+
+
+        <record id="techtalk_system_accountant_group" model="res.groups">
+            <field name="name">Accountant Group</field>
+            <field name="category_id" ref="project_techtalk.project_techtalk_system_category"/>
+            <field name="implied_ids" eval="[(4,ref('base.group_user'))]"/>
+            <field name="comment">This is Acoutant group have some permision</field>
+        </record>
+
+        <!--               Rule creating           -->
+        <!--        creating rule for seeing only see trainee's own file-data     -->
+        <record id="techtalk_trainee_own_records_rule" model="ir.rule">
+            <field name="name">TechTalk Trainee: Only See Own Records</field>
+            <field name="model_id" ref="model_techtalk_trainee"/>
+            <field name="domain_force">[('email', '=', user.login)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.low_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_trainer_see_all_records" model="ir.rule">
+            <field name="name">TechTalk Trainer: can See all trainee Records</field>
+            <field name="model_id" ref="model_techtalk_trainee"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.mid_level_group_at_techtalk'))]"/>
+        </record>
+
+        <!-- For Accountant rule to see tables   -->
+        <record id="techtalk_accountant_see_all_trainee" model="ir.rule">
+            <field name="name">Accountant: can See all trainee Records</field>
+            <field name="model_id" ref="model_techtalk_trainee"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.techtalk_system_accountant_group'))]"/>
+        </record>
+
+        <!--        setting rules for seeing course-->
+        <record id="techtalk_accountant_see_all_course_data" model="ir.rule">
+            <field name="name">Accountant: can See all course details</field>
+            <field name="model_id" ref="model_techtalk_course"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.techtalk_system_accountant_group'))]"/>
+        </record>
+
+        <record id="techtalk_trainer_see_all_course_data_write" model="ir.rule">
+            <field name="name">trainer: can See all course details</field>
+            <field name="model_id" ref="model_techtalk_course"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.mid_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_hr_see_all_course" model="ir.rule">
+            <field name="name">Hr: can See all course details and r_w_c</field>
+            <field name="model_id" ref="model_techtalk_course"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.advance_level_group_at_techtalk'))]"/>
+        </record>
+        <record id="techtalk_accountant_see_all_course" model="ir.rule">
+            <field name="name">accountant: can See all course details and r_w_c</field>
+            <field name="model_id" ref="model_techtalk_course"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.techtalk_system_accountant_group'))]"/>
+        </record>
+
+        <!--        creating rules for staff table-->
+
+        <record id="techtalk_hr_see_all_staff" model="ir.rule">
+            <field name="name">Hr: can See all staff details and r_w_c</field>
+            <field name="model_id" ref="model_techtalk_staff"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.advance_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_staff_see_his_record" model="ir.rule">
+            <field name="name">staff: can See all his details and r</field>
+            <field name="model_id" ref="model_techtalk_staff"/>
+            <field name="domain_force">[('id', '=', user.trainer_id.id)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.mid_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_accountant_see_his_record" model="ir.rule">
+            <field name="name">Accountant: can See all his details r</field>
+            <field name="model_id" ref="model_techtalk_staff"/>
+            <field name="domain_force">[('id', '=', user.trainer_id.id)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.techtalk_system_accountant_group'))]"/>
+        </record>
+
+        <record id="techtalk_admin_see_his_record" model="ir.rule">
+            <field name="name">admin: can See all staff details r</field>
+            <field name="model_id" ref="model_techtalk_staff"/>
+            <field name="domain_force">[(1, '=',1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.admin_level_group_at_techtalk'))]"/>
+        </record>
+
+
+        <!-- company table setting rule-->
+        <record id="techtalk_hr_see_company" model="ir.rule">
+            <field name="name">Hr: can See all staff details and r</field>
+            <field name="model_id" ref="model_techtalk_company"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.advance_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_trainer_see_company" model="ir.rule">
+            <field name="name">trainer: can See all staff details and r</field>
+            <field name="model_id" ref="model_techtalk_company"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.mid_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_accountant_see_company" model="ir.rule">
+            <field name="name">accountant: can See all staff details and r</field>
+            <field name="model_id" ref="model_techtalk_company"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.techtalk_system_accountant_group'))]"/>
+        </record>
+
+        <!--       payment table giving access rights  -->
+        <record id="techtalk_accountant_see_payment" model="ir.rule">
+            <field name="name">Accountant: can See all payement details to create and r_w only</field>
+            <field name="model_id" ref="model_techtalk_payment"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.techtalk_system_accountant_group'))]"/>
+        </record>
+
+        <record id="techtalk_Hr_see_payment" model="ir.rule">
+            <field name="name">Hr: can See all payement details only</field>
+            <field name="model_id" ref="model_techtalk_payment"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.advance_level_group_at_techtalk'))]"/>
+        </record>
+
+
+        <record id="techtalk_admin_see_payment" model="ir.rule">
+            <field name="name">admin: can See all his payment details only</field>
+            <field name="model_id" ref="model_techtalk_payment"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.admin_level_group_at_techtalk'))]"/>
+        </record>
+
+
+        <record id="techtalk_trainee_own_payment_details_rule" model="ir.rule">
+            <field name="name">Trainee: Only See Own Payment</field>
+            <field name="model_id" ref="model_techtalk_payment"/>
+            <field name="domain_force">[('trainee_id', '=', user.trainee_id.id)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.low_level_group_at_techtalk'))]"/>
+        </record>
+
+        <!--Feedback table record rule setting-->
+        <record id="techtalk_trainee_feedback_rule" model="ir.rule">
+            <field name="name">Trainee: can give feedback</field>
+            <field name="model_id" ref="model_techtalk_feedback"/>
+            <field name="domain_force">[('trainee_id', '=', user.trainee_id.id)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.low_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_Hr_feedback_rule" model="ir.rule">
+            <field name="name">Hr:permission feedback</field>
+            <field name="model_id" ref="model_techtalk_feedback"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.advance_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_admin_feedback_rule" model="ir.rule">
+            <field name="name">Admin: pemission feedback</field>
+            <field name="model_id" ref="model_techtalk_feedback"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.admin_level_group_at_techtalk'))]"/>
+        </record>
+
+        <!--        attenence table rocord rule createing-->
+
+        <record id="techtalk_admin_attendence_rule" model="ir.rule">
+            <field name="name">Admin: pemission attendence</field>
+            <field name="model_id" ref="model_trainee_attendence"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.admin_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_trainer_attendence_rule" model="ir.rule">
+            <field name="name">trainer: pemission attendence</field>
+            <field name="model_id" ref="model_trainee_attendence"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.mid_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_trainee_attendence_rule" model="ir.rule">
+            <field name="name">trainee: pemission attendence</field>
+            <field name="model_id" ref="model_trainee_attendence"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.low_level_group_at_techtalk'))]"/>
+        </record>
+        <!--        attenddence wizard rule creating-->
+        <record id="techtalk_admin_attendence_wizard_rule" model="ir.rule">
+            <field name="name">admin: pemission attendence wizard</field>
+            <field name="model_id" ref="project_techtalk.model_techtalk_attendence_wizard"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.admin_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_trainer_attendence_wizard_rule" model="ir.rule">
+            <field name="name">trainer: pemission attendence wizard</field>
+            <field name="model_id" ref="project_techtalk.model_techtalk_attendence_wizard"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.mid_level_group_at_techtalk'))]"/>
+        </record>
+
+        <!--        trainee List access -->
+        <record id="techtalk_admin_attendence_trainee_list_rule" model="ir.rule">
+            <field name="name">admin: pemission trainee_list</field>
+            <field name="model_id" ref="model_techtalk_trainee_list"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.admin_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_trainer_attendence_trainee_list_rule" model="ir.rule">
+            <field name="name">trainer: pemission trainee_list</field>
+            <field name="model_id" ref="model_techtalk_trainee_list"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.mid_level_group_at_techtalk'))]"/>
+        </record>
+
+
+        <!--        Payment wizard recorod rule-->
+        <record id="techtalk_admin_payment_wizard_trainee_list_rule" model="ir.rule">
+            <field name="name">admin: pemission payment Quick option</field>
+            <field name="model_id" ref="model_payment_wizard"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.admin_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_accountant_payment_wizard" model="ir.rule">
+            <field name="name">Accountant: Quick pay actity</field>
+            <field name="model_id" ref="model_payment_wizard"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.techtalk_system_accountant_group'))]"/>
+        </record>
+        <!--        Trainee_sheet record rule-->
+
+        <record id="techtalk_trainer_trainee_mark_rule" model="ir.rule">
+            <field name="name">trainer: pemission trainee_mark_list</field>
+            <field name="model_id" ref="model_techtalk_traineetest"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.mid_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_admin_trainee_mark_rule" model="ir.rule">
+            <field name="name">admin: pemission mark creation</field>
+            <field name="model_id" ref="model_techtalk_traineetest"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.admin_level_group_at_techtalk'))]"/>
+        </record>
+
+        <record id="techtalk_trainee_see_own_marksheet_rule" model="ir.rule">
+            <field name="name">trainee: pemission marksheet read only</field>
+            <field name="model_id" ref="model_techtalk_traineetest"/>
+            <field name="domain_force">[('trainee_id', '=', user.trainee_id.id)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.low_level_group_at_techtalk'))]"/>
+        </record>
+        <!--        mark entry wizard activit record rule-->
+        <record id="techtalk_trainer_trainee_quick_mark_rule" model="ir.rule">
+            <field name="name">trainer: pemission trainee_quick_action</field>
+            <field name="model_id" ref="model_techtalk_traineetest"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.mid_level_group_at_techtalk'))]"/>
+        </record>
+        <!--        techtalk certificate-->
+        <record id="techtalk_admin_trainee_mark_rule" model="ir.rule">
+            <field name="name">admin: pemission certificate creation</field>
+            <field name="model_id" ref="model_techtalk_traineetest"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.admin_level_group_at_techtalk'))]"/>
+        </record>
+
+        <!--        techtalk trainee_payment reports wizard -->
+        <record id="techtalk_admin_payment_report_taking_rule" model="ir.rule">
+            <field name="name">admin: pemission take payment reports </field>
+            <field name="model_id" ref="model_tecktalk_payment_details"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.admin_level_group_at_techtalk'))]"/>
+        </record>
+        <record id="techtalk_accountant_payment_report_taking_rule" model="ir.rule">
+            <field name="name">accountant: pemission take payment reports </field>
+            <field name="model_id" ref="model_tecktalk_payment_details"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('project_techtalk.techtalk_system_accountant_group'))]"/>
+        </record>
+    </data>
+</odoo>
